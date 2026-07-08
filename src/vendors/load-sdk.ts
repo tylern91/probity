@@ -39,7 +39,6 @@ export async function loadSdk<T = unknown>(
 // message against `specifier` is what tells the two apart.
 function isModuleNotFound(error: unknown, specifier: string): boolean {
   if (!(error instanceof Error)) return false
-  if ((error as { code?: string }).code !== 'ERR_MODULE_NOT_FOUND')
-    return false
+  if ((error as { code?: string }).code !== 'ERR_MODULE_NOT_FOUND') return false
   return error.message.includes(specifier)
 }

@@ -42,11 +42,11 @@ Add a shared `src/vendors/load-sdk.ts` helper that wraps `await
 import(specifier)`:
 
 - On success, returns the module.
-- On a genuine missing-module error for *this* specifier — Node's
+- On a genuine missing-module error for _this_ specifier — Node's
   `ERR_MODULE_NOT_FOUND` **and** a message that names `specifier` — throws a
   new error naming the package and the install command
   (`npm install -D <specifier>`).
-- On any other error, including a *transitive* `ERR_MODULE_NOT_FOUND` raised
+- On any other error, including a _transitive_ `ERR_MODULE_NOT_FOUND` raised
   from inside an SDK that IS installed (its message names some other module,
   not `specifier`), re-throws untouched. Without this cross-check, a user with
   a broken-but-present SDK would be told to "install" a package they already

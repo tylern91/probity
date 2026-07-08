@@ -79,8 +79,9 @@ async function resolveClient(deps: {
       }),
     }
   }
-  const mod =
-    await loadSdk<typeof import('@github/copilot-sdk')>('@github/copilot-sdk')
+  const mod = await loadSdk<typeof import('@github/copilot-sdk')>(
+    '@github/copilot-sdk',
+  )
   return {
     client: new mod.CopilotClient({}),
     onPermissionRequest: deps.onPermissionRequest ?? mod.approveAll,
